@@ -1,0 +1,125 @@
+
+:root{
+  --brand:#0c7be3;
+  --brand-ink:#0a4fa4;
+  --bg:#0f172a;
+  --ink:#0b1220;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --surface:#f8fafc;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--surface);
+  color:var(--ink);
+  line-height:1.45;
+}
+
+/* Layout */
+.container{max-width:1120px;margin:0 auto;padding:20px 16px 96px} /* extra bottom space for tab bar */
+@media(min-width:768px){ .container{padding:28px 24px 120px} }
+
+/* Top nav */
+.nav{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.nav-inner{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 14px}
+@media(min-width:768px){ .nav-inner{padding:12px 24px} }
+.brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:18px}
+.brand .dot{width:12px;height:12px;background:var(--brand);display:inline-block;border-radius:50%}
+
+/* Buttons */
+.btn{
+  background:var(--brand);
+  color:white;
+  border:none;
+  border-radius:12px;
+  padding:12px 14px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:15px;
+  box-shadow:0 6px 14px rgba(12,123,227,.18);
+}
+.btn:active{transform:scale(.98)}
+.btn.secondary{
+  background:#ffffff;
+  color:var(--ink);
+  border:1px solid var(--border);
+  box-shadow:none;
+}
+
+/* Cards */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  box-shadow:0 6px 24px rgba(2,6,23,.05);
+}
+.card h2, .card h3{margin:6px 0 10px}
+
+/* Grid – mobile-first */
+.grid{display:grid;gap:12px}
+.grid.cols-2{grid-template-columns:1fr}
+.grid.cols-3{grid-template-columns:1fr}
+@media(min-width:768px){
+  .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Inputs */
+.input, select, textarea{
+  width:100%;
+  padding:12px 12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-size:15px;
+  background:white;
+}
+.label{font-size:12px;color:var(--muted);margin:8px 0 6px;display:block}
+
+/* Table (scrollable on mobile) */
+.table-wrap{width:100%;overflow:auto;border-radius:12px;border:1px solid var(--border)}
+.table{width:100%;border-collapse:collapse;min-width:560px;background:#fff}
+.table th,.table td{border-bottom:1px solid var(--border);padding:12px 10px;text-align:left}
+.table th{font-size:13px;color:#475569}
+
+/* Badges */
+.badge{font-size:12px;padding:4px 10px;background:#11182710;border-radius:999px}
+
+/* Footer placeholder */
+footer{padding:24px 16px 96px;text-align:center;color:var(--muted)}
+
+/* Hero */
+.hero{
+  background:linear-gradient(145deg,#0c7be3 0%,#38bdf8 100%);
+  color:white;
+  padding:36px 16px 28px;
+  border-bottom-left-radius:16px;
+  border-bottom-right-radius:16px;
+  box-shadow:0 16px 40px rgba(12,123,227,.25);
+}
+.hero .cta{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* Product cards */
+.product{
+  display:flex;flex-direction:column;gap:10px;
+}
+.product .price{font-weight:900;font-size:18px}
+
+/* Bottom Tab Bar */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;
+  height:72px;background:#fff;border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(5,1fr);z-index:50;
+}
+.tabitem{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;font-size:11px;color:#475569;text-decoration:none;
+}
+.tabitem svg{width:22px;height:22px}
+.tabitem.active{color:var(--brand)}
+.tab-spacer{height:72px}
